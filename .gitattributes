@@ -1,0 +1,6 @@
+# Keep ordinary project text consistent across platforms.
+* text=auto
+
+# Historical artifacts must remain byte-for-byte unchanged.
+/original/advdat.77-03-11 -text
+/original/advf4.77-03-11 -text

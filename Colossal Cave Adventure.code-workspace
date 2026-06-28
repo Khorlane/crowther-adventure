@@ -1,0 +1,21 @@
+{
+  "folders": [
+    {
+      "name": "Colossal Cave Adventure",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git": true
+    },
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "go.testFlags": [
+      "-count=1"
+    ],
+    "search.exclude": {
+      "internal/generated": true
+    }
+  }
+}
