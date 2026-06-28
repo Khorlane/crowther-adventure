@@ -55,6 +55,18 @@ A command script should be runnable against the Go implementation, producing out
 
 The closer the transcripts match, the closer the recreation is to the goal.
 
+Run all tests, including the smoke transcript comparison, from the project
+root:
+
+```sh
+go test ./...
+```
+
+The smoke test feeds `testdata/scripts/smoke.in` to the same engine entry point
+used by the command and compares its output byte-for-byte with
+`testdata/golden/smoke.out`. Its current `NOT IMPLEMENTED` transcript validates
+only the test infrastructure; it is not game behavior.
+
 ## Implementation Language
 
 The implementation language is **Go**.

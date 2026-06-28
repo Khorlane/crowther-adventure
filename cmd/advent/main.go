@@ -1,8 +1,15 @@
-// Command advent runs the Crowther Adventure recreation.
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+
+	"github.com/Khorlane/crowther-adventure/internal/game"
+)
 
 func main() {
-	fmt.Println("Crowther Adventure recreation is not implemented yet.")
+	if err := game.Run(os.Stdin, os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }
