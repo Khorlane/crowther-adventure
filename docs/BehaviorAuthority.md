@@ -43,3 +43,30 @@ context but must not supply behavior to this recreation.
   demonstrate equivalent behavior.
 - Record every intentional difference in `Deviations.md`, including its reason,
   observable effect, and approval status.
+
+## Behavioral compatibility model
+
+This project is a behavioral emulator, not a statement-by-statement translation
+of the FORTRAN. Its compatibility boundary is what a player can observe:
+accepted input, emitted text, state changes, ordering, randomness, prompts, and
+edge cases must match the original program.
+
+Internal Go structures and control flow may differ from the FORTRAN when that
+difference cannot affect observable behavior. Idiomatic Go is appropriate at
+the system edges, such as stream handling and test infrastructure. The central
+state machine should remain shaped by the original behavior until equivalence
+is established.
+
+Original room, object, action, and message numbers must remain available in the
+compatibility model so every behavior can be traced back to the source. Friendly
+Go names may supplement those identifiers but must not obscure or renumber them.
+
+Unit tests establish that individual mechanics implement the source correctly.
+Golden transcript tests establish the stronger compatibility promise that a
+command sequence produces the same player-visible session. A runnable port such
+as Playfic can suggest comparison cases, but it cannot override the FORTRAN.
+
+When behavior depends on the PDP-10 environment, FORTRAN runtime, packed-word
+operations, or random-number implementation, research or execution evidence is
+required. Until then, record the behavior as unresolved rather than substituting
+a modern or convenient interpretation.

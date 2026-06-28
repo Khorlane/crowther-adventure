@@ -18,6 +18,10 @@ Reimplement the original FORTRAN IV Adventure in a modern language while preserv
 
 This is intended to be a faithful recreation, not a remake.
 
+The Go program is a behavioral emulator rather than a statement-by-statement
+FORTRAN translation: its internal design may differ, but player-visible input,
+output, state changes, ordering, and edge cases must match the original.
+
 ## Source of Truth
 
 The authority for this project is the original FORTRAN IV source code.
