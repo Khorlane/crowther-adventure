@@ -66,10 +66,10 @@ root:
 go test ./...
 ```
 
-The smoke test feeds `testdata/scripts/smoke.in` to the same engine entry point
-used by the command and compares its output byte-for-byte with
-`testdata/golden/smoke.out`. Its current `NOT IMPLEMENTED` transcript validates
-only the test infrastructure; it is not game behavior.
+Transcript tests feed files under `testdata/scripts/` to the same engine entry
+point used by the command and compare output byte-for-byte with files under
+`testdata/golden/`. The current source-backed scenarios cover startup, initial
+surface movement, building contents, and one deterministic unknown-word branch.
 
 Generate typed Go data from the preserved original data file with:
 

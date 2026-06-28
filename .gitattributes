@@ -7,3 +7,6 @@
 
 # Deterministic generator output uses Go formatter line endings on every host.
 /internal/generated/*_gen.go text eol=lf
+
+# Transcript bytes are behavioral evidence; final blank output lines are valid.
+/testdata/golden/*.out text eol=lf whitespace=-blank-at-eof
