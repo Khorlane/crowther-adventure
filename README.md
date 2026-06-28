@@ -71,6 +71,15 @@ used by the command and compares its output byte-for-byte with
 `testdata/golden/smoke.out`. Its current `NOT IMPLEMENTED` transcript validates
 only the test infrastructure; it is not game behavior.
 
+Generate typed Go data from the preserved original data file with:
+
+```sh
+go generate ./...
+```
+
+The generated files under `internal/generated/` are deterministic derived
+artifacts. Tests fail if they do not match the original data and generator.
+
 ## Implementation Language
 
 The implementation language is **Go**.

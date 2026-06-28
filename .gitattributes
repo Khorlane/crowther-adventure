@@ -4,3 +4,6 @@
 # Historical artifacts must remain byte-for-byte unchanged.
 /original/advdat.77-03-11 -text
 /original/advf4.77-03-11 -text
+
+# Deterministic generator output uses Go formatter line endings on every host.
+/internal/generated/*_gen.go text eol=lf
